@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CrashBridge Studio | AI Mobile Crash Triage Workspace</title>
+<style>
+:root{--bg:#080b16;--card:#111827;--text:#f7fbff;--muted:#a8b6ca;--line:rgba(255,255,255,.1);--cyan:#67e8f9;--blue:#8ab4ff;--green:#86efac;--amber:#fcd34d;--red:#fda4af;--violet:#c4b5fd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;background:radial-gradient(circle at 8% -8%,rgba(103,232,249,.18),transparent 28rem),radial-gradient(circle at 92% 0,rgba(196,181,253,.15),transparent 24rem),linear-gradient(180deg,#080b16,#0a1324 50%,#060a12)}
+a{text-decoration:none;color:inherit}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+.top{position:sticky;top:0;z-index:10;background:rgba(8,11,22,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:13px;align-items:center;font-weight:900}
+.logo{width:43px;height:43px;border-radius:16px;background:linear-gradient(135deg,var(--cyan),var(--blue),var(--violet));box-shadow:0 18px 48px rgba(103,232,249,.24);position:relative}
+.logo:before{content:"";position:absolute;left:13px;top:8px;width:17px;height:27px;border:3px solid #080b16;border-radius:9px}.logo:after{content:"";position:absolute;left:18px;bottom:11px;width:7px;height:3px;background:#080b16;border-radius:999px}
+.brand small{display:block;color:#91a4ba;font-size:12px;font-weight:600}.links{display:flex;gap:22px;color:#c7d4e2;font-size:14px}
+.hero{padding:92px 0 58px}.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
+.tag{display:inline-flex;gap:9px;align-items:center;padding:8px 12px;border-radius:999px;background:rgba(103,232,249,.1);border:1px solid rgba(103,232,249,.22);font-size:13px;font-weight:900}.pulse{width:8px;height:8px;border-radius:999px;background:var(--green);box-shadow:0 0 0 8px rgba(134,239,172,.12)}
+h1{font-size:clamp(46px,7vw,84px);line-height:.9;letter-spacing:-.075em;margin:18px 0 20px}.grad{background:linear-gradient(90deg,#fff,#a5f3fc 34%,#dbeafe 62%,#ddd6fe 92%);-webkit-background-clip:text;color:transparent}
+.lead{font-size:18px;line-height:1.85;color:#c3d0de}.btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.btn{padding:13px 18px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);font-weight:850}.primary{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#06101f;border:0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}.metric,.card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.045));border:1px solid var(--line);border-radius:26px;box-shadow:0 30px 90px rgba(0,0,0,.36)}
+.metric{padding:18px}.metric strong{display:block;font-size:30px}.metric span{font-size:13px;color:var(--muted)}
+.console{overflow:hidden}.console-head{display:flex;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}.dots{display:flex;gap:8px}.dot{width:10px;height:10px;border-radius:999px}.dot:nth-child(1){background:#ff7b7b}.dot:nth-child(2){background:#ffd166}.dot:nth-child(3){background:#86efac}
+.console-body,.panel,.feature,.road{padding:22px}.badge{display:inline-block;padding:7px 10px;border-radius:999px;background:rgba(253,164,175,.11);border:1px solid rgba(253,164,175,.2);font-size:12px;font-weight:900;color:#ffd8de}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#07101a;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px;color:#dce9fb;font-size:12.5px;line-height:1.72;white-space:pre-wrap;overflow:auto}
+.section{padding:46px 0}.section h2{font-size:44px;letter-spacing:-.055em;margin:0 0 10px}.section p{color:#b9c8d8;line-height:1.82}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}.icon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(103,232,249,.16),rgba(196,181,253,.14));font-size:22px}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.info,.step,.row,.note{padding:14px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}.info span{color:#9fafc2;font-size:13px}
+.timeline{display:grid;gap:12px}.step small{color:var(--cyan);font-weight:900;letter-spacing:.08em}.plus{color:var(--green)}.minus{color:var(--red)}.warn{color:var(--amber)}
+.table{display:grid;gap:10px;margin-top:18px}.row{display:grid;grid-template-columns:1.05fr .6fr .9fr;gap:10px;color:#d8e5f7;font-size:14px}.pill{display:inline-block;padding:5px 9px;border-radius:999px;background:rgba(103,232,249,.12);font-size:12px;font-weight:850}
+.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}.road small{color:var(--cyan);font-weight:900}.footer{padding:62px 0;text-align:center;color:#8fa0b7}
+@media(max-width:900px){.grid,.cards,.workspace,.roadmap,.metrics,.info-grid{grid-template-columns:1fr}.links{display:none}.row{grid-template-columns:1fr}h1{font-size:52px}.section h2{font-size:34px}}
+</style>
+</head>
+<body>
+<header class="top"><nav class="wrap nav"><div class="brand"><span class="logo"></span><span>CrashBridge Studio<small>AI Mobile Crash Triage & Patch Workspace</small></span></div><div class="links"><a href="#cap">Capabilities</a><a href="#work">Workspace</a><a href="#patch">Patch</a><a href="#road">Roadmap</a></div></nav></header>
+
+<main>
+<section class="hero wrap"><div class="grid"><div><div class="tag"><span class="pulse"></span>AI agents for crash logs, symbol maps, source maps and device matrices</div><h1>Turn mobile crashes into <span class="grad">reproducible fixes</span>.</h1><p class="lead">CrashBridge Studio 是一个面向 React Native、Flutter、iOS 和 Android 项目的 AI 崩溃诊断与修复工作台。它会读取 crash log、symbolicated stack、source map、设备矩阵、发布 diff、埋点日志和相关源码，自动聚类崩溃、定位高风险代码路径、生成复现测试与修复 patch，并输出可审查的移动端发布报告。</p><div class="btns"><a class="btn primary" href="#work">Open Crash Workspace</a><a class="btn" href="#patch">View Fix Patch</a></div><div class="metrics"><div class="metric"><strong>1,842</strong><span>崩溃事件已聚类</span></div><div class="metric"><strong>7</strong><span>高影响设备/系统组合</span></div><div class="metric"><strong>8 agents</strong><span>聚类、复现、修复、验证协作</span></div></div></div><div class="card console"><div class="console-head"><div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><span style="color:#93a5ba;font-family:monospace">crash_run_8126</span></div><div class="console-body"><span class="badge">CRASH CLUSTER TRIAGED</span><h3>Android checkout screen crashes on low-memory devices after app resume</h3><div class="code">Loaded context:
+- 1,842 crash events from release 4.18.0
+- symbolicated native stack traces
+- React Native source maps
+- 23 changed JS/TS files
+- 9 Android device profiles
+- 5 session replay summaries
+- 14 historical crash fixes
+
+Cluster Agent result:
+CheckoutScreen resumes with stale navigation params
+CouponBanner reads undefined promotion payload
+Crash rate highest on Android 12 / 3GB RAM devices
+
+Suggested repair:
+safe route param decoding + resume-state guard + regression test</div></div></div></div></section>
+
+<section class="section wrap" id="cap"><h2>Designed for mobile crash debugging at release scale.</h2><p>CrashBridge 不只是总结堆栈，而是把崩溃聚类、符号化堆栈、source map、设备信息、发布变更和源码上下文串成证据链，帮助团队从崩溃事件定位到可提交修复。</p><div class="cards"><article class="card feature"><div class="icon">🧩</div><h3>Crash Cluster Intelligence</h3><p>按堆栈、设备、系统版本、页面路径和发布版本聚类崩溃事件。</p></article><article class="card feature"><div class="icon">🗺️</div><h3>Source Map Reasoning</h3><p>将 JS bundle、native stack 和源码变更对齐，定位真实代码路径。</p></article><article class="card feature"><div class="icon">📱</div><h3>Device Matrix Replay</h3><p>生成设备、系统、内存状态和页面恢复场景的复现测试。</p></article><article class="card feature"><div class="icon">🧪</div><h3>Release Guardrails</h3><p>补充崩溃回归测试、恢复路径校验和版本发布风险报告。</p></article></div></section>
+
+<section class="section wrap" id="work"><h2>Crash workspace demo.</h2><p>下面展示一次 Android 低内存恢复后的结账页崩溃诊断。Agent 会先聚类崩溃，再对齐 source map 与源码变更，最后生成复现测试和修复 patch。</p><div class="workspace"><section class="card panel"><h3>Crash Snapshot</h3><div class="info-grid"><div class="info"><strong>App</strong><span>ShopFlow Mobile 4.18.0</span></div><div class="info"><strong>Platform</strong><span>React Native / Android</span></div><div class="info"><strong>Crash Surface</strong><span>CheckoutScreen resume</span></div><div class="info"><strong>Affected Devices</strong><span>Android 12 / 3GB RAM</span></div></div><div class="code" style="margin-top:16px">Evidence Map:
+release 4.18.0
+├─ CheckoutScreen refactor
+├─ CouponBanner promotion payload moved
+├─ navigation params restored after process death
+├─ low-memory resume triggers undefined promo
+└─ crash stack points to minified bundle line 8842
+
+Root hypothesis:
+route.params.promotion is optional after process restore,
+but CouponBanner assumes fully hydrated campaign payload.</div><div class="note" style="margin-top:14px">目标是防御性稳定性修复：复现崩溃、修复空值路径、补充设备矩阵回归测试。</div></section><section class="card panel"><h3>Agent Timeline</h3><div class="timeline"><div class="step"><small>CLUSTER AGENT</small><h4>Group crash events</h4><p>按 stack、设备、系统版本、页面路径和发布版本聚类崩溃。</p></div><div class="step"><small>SYMBOLICATION AGENT</small><h4>Map stack to source</h4><p>对齐 native stack、source map、JS bundle 和相关源码变更。</p></div><div class="step"><small>REPLAY AGENT</small><h4>Create resume scenario</h4><p>生成低内存恢复、路由参数缺失和结账页恢复的复现测试。</p></div><div class="step"><small>PATCH AGENT</small><h4>Fix and validate</h4><p>生成空值保护、状态恢复逻辑和发布门禁测试。</p></div></div></section></div></section>
+
+<section class="section wrap" id="patch"><h2>Generated crash fix and validation.</h2><p>输出结果包含复现测试、代码修复、设备矩阵验证、崩溃率监控和版本发布建议。</p><div class="workspace"><section class="card panel"><h3>Fix Patch</h3><div class="code"><span class="minus">- const promo = route.params.promotion</span>
+<span class="minus">- return &lt;CouponBanner title={promo.title} discount={promo.discount} /&gt;</span>
+
+<span class="plus">+ const promo = decodePromotion(route.params?.promotion)</span>
+<span class="plus">+ if (!promo) {</span>
+<span class="plus">+   return &lt;CouponBannerFallback source="resume-safe" /&gt;</span>
+<span class="plus">+ }</span>
+<span class="plus">+ return &lt;CouponBanner title={promo.title} discount={promo.discount} /&gt;</span>
+
+<span class="plus">+ test('checkout resume does not crash when promotion params are missing', async () => {</span>
+<span class="plus">+   await device.simulateLowMemoryKill()</span>
+<span class="plus">+   await app.resume('/checkout', { promotion: undefined })</span>
+<span class="plus">+   await expect(screen.getByTestId('coupon-fallback')).toBeVisible()</span>
+<span class="plus">+ })</span></div></section><section class="card panel"><h3>Release Validation Matrix</h3><div class="table"><div class="row"><span>Crash replay</span><span><span class="pill">PASS</span></span><span>resume scenario covered</span></div><div class="row"><span>Device matrix</span><span><span class="pill">PASS</span></span><span>Android 10-14 verified</span></div><div class="row"><span>Navigation regression</span><span><span class="pill">PASS</span></span><span>checkout params decoded safely</span></div><div class="row"><span>Release monitor</span><span><span class="pill">READY</span></span><span>watch crash-free sessions for 24h</span></div></div></section></div></section>
+
+<section class="section wrap" id="road"><h2>Evaluation roadmap.</h2><p>后续计划使用多个开源移动项目和模拟崩溃数据验证崩溃聚类、source map 对齐、复现测试生成和发布稳定性报告能力。</p><div class="roadmap"><article class="card road"><small>Phase 01</small><h3>Crash-to-Source Benchmark</h3><p>覆盖 React Native、Flutter、iOS 和 Android 的堆栈对齐与源码定位。</p></article><article class="card road"><small>Phase 02</small><h3>Device Replay Generation</h3><p>生成低内存、恢复、旋转、网络切换和后台唤醒等移动端复现场景。</p></article><article class="card road"><small>Phase 03</small><h3>Release Stability Report</h3><p>输出修复摘要、设备矩阵、崩溃率监控和版本发布建议。</p></article></div></section>
+</main><footer class="footer wrap">CrashBridge Studio · AI Mobile Crash Triage & Patch Workspace</footer>
+</body></html>
